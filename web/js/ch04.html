@@ -14,23 +14,26 @@
     <h1>김준일</h1>
     <h1>김준이</h1>
     <h1>김준삼</h1>
+    <h1 class="names"></h1>
 
     <script>
         function handleSearchOnClick() {
-            const search = document.querySelector('.search');
-            console.log(search.value)
+            const search = document.querySelector('.search'); //input 자체를 가져옴
+            console.log(search.value)   //input 값 확인
 
-            const h1Elements = document.querySelectorAll("h1");
-            for (let i = 0; i < h1Elements.length; i++) {
-                if (h1Elements[i].innerText === search.value) {
-                    h1Elements[i].innerText += "(+--)";
+            const h1Elements = document.querySelectorAll("h1"); //h1태그 전체를 다가져옴
+            for (let i = 0; i < h1Elements.length; i++) { //반복돌려서
+                if (h1Elements[i].innerText === search.value) {     //h1의 텍스트와 인풋값이 같으면 
+                    h1Elements[i].innerText += "(+--)";             //기존에(+--)를  추가
                 } else {
                     h1Elements[i].innerText = h1Elements[i].innerText.replace("(+--)", "");
-
+                    //아니면(일치하지않으면) h1 i 위치의 기존 값에 +--를 빈문자열로
                 }
             }
 
         }
+
+        document.querySelector(".names").innerHTML = '<em> 김준사</em>';
     </script>
 </body>
 

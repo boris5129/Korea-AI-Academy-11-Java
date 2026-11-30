@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <table>
+        
+    </table>
+
+    <script>
+        const num = 10;
+        const obj = {
+            num: num,
+            num2: 20,
+        };
+        console.log(obj);
+        console.log({
+            num,
+            num2: 20,
+        });
+        console.log({ document: window.document }); //자바스크립트에서는 윈도우를 생략할수있다.
+        window.alert("알림 출력");
+        window.console.log("콘솔 출력");
+        document.body.innerHTML = '';
+
+        const name = '김준일';
+
+        document.body.innerHTML = `
+            <div>이름: ${name}</div>
+        `;
+
+        
+    </script>
+</body>
+
+</html>

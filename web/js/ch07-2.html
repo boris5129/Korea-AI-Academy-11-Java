@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100vh;
+        }
+
+        #root {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+        }
+
+        .layout {
+            box-sizing: border-box;
+            border: 1px solid #dbdbdb;
+            width: 700px;
+            height: 800px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root">
+
+    </div>
+
+    <script>
+        let orderInputs = {
+            orderId: "",
+            name: "",
+            phone: "",
+            items: [{
+                id: 1,
+                name: `items`,
+                value: ""
+            },
+            ],
+            totalPrice: "",
+            status: "",
+            orderedAt: "",
+        }
+
+        window.onload = () => {
+            render();
+        }
+
+        function render() {
+            const root = document.querySelector("#root");
+
+            root.innerHTML = `
+                <div class ="layout">${App()}</div>
+            `;
+        }
+
+        function App() {
+            return `
+                <div>
+                    ${Register()}
+                </div>
+            `;
+        }
+
+        function Register() {
+
+            return `
+                <div>
+                    ${TextInput({ label: 'orderId' })}
+                    ${TextInput({ label: 'name' })}
+                    ${TextInput({ label: 'phone' })}
+                    ${orderInputs.items.map(i => TextInput({ label: i.name, id: i.id })).join("")}
+                    ${AddItemButton()}
+                    ${TextInput({ label: 'totalPrice' })}
+                    ${TextInput({ label: 'status' })}
+                    ${TextInput({ label: 'orderedAt' })}
+                    ${RegisterButton()}
+                </div>
+            `;
+        }
+
+        const handleInputOnKeyUp = (e, id) => {
+            const name = e.target.name;
+            const value = e.target.value;
+
+            if (name === 'items') {
+                orderInputs = {
+                    ...orderInputs,
+                    items: orderInputs.items.map(i => {
+                        if (i.id === id) {
+                            return {
+                                ...i,
+                                value: value,
+                            }
+                        }
+                        return i;
+                    }),
+                }
+                return;
+            }
+            orderInputs = {
+                ...orderInputs,
+                [name]: value,
+            }
+
+        }
+
+        function TextInput(props) {
+            return `
+                <div>
+                    <label>${props.label + (props.id ?? "")}</label>
+                    <input type="text" name="${props.label}" onkeyup="handleInputOnKeyUp(event, ${props.id})">
+                </div>
+            `;
+        }
+
+        const handleRegisterOnClick = () => {
+            console.log(orderInputs);
+            orders = [...orders,];
+        }
+
+        function RegisterButton() {
+            return `<button onclick="handleRegisterOnClick()">등록</button>`;
+        }
+
+        const handleAddItemOnClick = () => {
+
+            if (orderInputs.items.length > 4) {
+                alert("메뉴는 최대 5개만 등록 가능합니다.")
+                return;
+            }
+            const lastId = orderInputs.items[orderInputs.items.length - 1].id;
+            const newItem = {
+                id: lastId + 1,
+                name: `items`,
+                value: "",
+            }
+            orderInputs.items = [...orderInputs.items, newItem];
+
+            render();
+        }
+
+        function AddItemButton() {
+            return `<button onclick="handleAddItemOnClick()">메뉴추가</button>`;
+        }
+
+        let orders = [
+            {
+                orderId: "ORD-001",
+                customer: { name: "김준호", phone: "010-1234-5678" },
+                items: ["치킨", "콜라"],
+                totalPrice: 23000,
+                status: "배달완료",
+                orderedAt: "2026-11-28T18:30:00",
+            },
+            {
+                orderId: "ORD-002",
+                customer: { name: "한소희", phone: "010-2345-6789" },
+                items: ["떡볶이", "순대", "튀김"],
+                totalPrice: 18500,
+                status: "배달중",
+                orderedAt: "2026-11-29T12:10:00",
+            },
+            {
+                orderId: "ORD-003",
+                customer: { name: "오세훈", phone: "010-3456-7890" },
+                items: ["피자"],
+                totalPrice: 27000,
+                status: "주문접수",
+                orderedAt: "2026-11-30T09:45:00",
+            },
+            {
+                orderId: "ORD-004",
+                customer: { name: "윤아름", phone: "010-4567-8901" },
+                items: ["짜장면", "탕수육"],
+                totalPrice: 32000,
+                status: "취소",
+                orderedAt: "2026-11-30T10:05:00",
+            },
+        ];
+
+    </script>
+</body>
+
+</html>
