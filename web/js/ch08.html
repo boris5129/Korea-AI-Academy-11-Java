@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button onclick="handleOnClick1();">1번</button>
+    <button class="num2-button">2번</button>
+    <button onclick="alert('3번 호출'); handleOnClick3(this, event);">3번</button>
+    <!-- onclick = (this, event) => {
+        alert('3번 호출');
+        handleOnClick3(this, event);
+    } -->
+
+    <script>
+        function handleOnClick1() {
+            alert("1번 클릭");
+        }
+
+        const num2Button = document.querySelector(".num2-button");
+        num2Button.onClick = () => {
+            alert("2번 클릭");
+        }
+
+        function handleOnClick3(t, e) {
+            console.log(t);
+            console.log(e);
+        }
+    </script>
+</body>
+
+</html>
