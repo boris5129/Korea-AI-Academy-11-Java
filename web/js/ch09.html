@@ -18,24 +18,24 @@
     <img src="./js02.png" alt="">
 
     <script>
-        // document.querySelector("img").onclick = (e) => {
-        //     if (e.target.src === 'http://127.0.0.1:5500/js/js01.png') {
-        //         e.target.src = 'http://127.0.0.1:5500/js/js02.png'
-        //     } else {
-        //         e.target.src = 'http://127.0.0.1:5500/js/js01.png'
-        //     }
-        // }
-
-        const imgs = ["js01.png", "js20.png"];
-        let selecedImg = 0;
         document.querySelector("img").onclick = (e) => {
-            if(selecedImg === 0){
-                selecedImg = 1;
-            } else{
-                selecedImg = 0;
+            if (e.target.src === 'http://127.0.0.1:5500/js/js01.png') {
+                e.target.src = 'http://127.0.0.1:5500/js/js02.png'
+            } else {
+                e.target.src = 'http://127.0.0.1:5500/js/js01.png'
             }
-            e.target.src = imgs[selecedImg];
         }
+
+        // const imgs = ["js01.png", "js02.png"];
+        // let selecedImg = 0;
+        // document.querySelector("img").onclick = (e) => {
+        //     if(selecedImg === 0){
+        //         selecedImg = 1;
+        //     } else{
+        //         selecedImg = 0;
+        //     }
+        //     e.target.src = imgs[selecedImg];
+        // }
 
 
         function handleOnClick(e) {

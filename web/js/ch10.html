@@ -11,7 +11,6 @@
     <div id="root"></div>
 
     <button onclick="handleUploadOnClick();">업로드</button>
-
     <script>
         const rootNode = document.querySelector("#root");
 
@@ -31,9 +30,10 @@
         function handleUploadOnClick() {
             const inputFile = document.createElement("input");
             inputFile.type = "file";
-            if(!isAppended){
+            if (!isAppended) {
                 rootNode.appendChild(inputFile);
                 isAppended = true;
+
             }
             inputFile.click();
         }
