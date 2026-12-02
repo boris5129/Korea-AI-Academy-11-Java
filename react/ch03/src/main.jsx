@@ -37,6 +37,9 @@ function Footer({ phone, url }) {
     }
 
     //객체 구조분해 
+    // const name = student.name;
+    //const age = student.age;
+    //const address = student.address;
     const { name, address } = student; //얘는 key값으로 가져오기때문에 상관없다
     const age = student.age;
 
@@ -74,3 +77,17 @@ function ChildBox() {
 }
 
 createRoot(document.getElementById('root')).render(<App />)
+
+
+
+fx1({ name: "김준일", age: 33 }, [10, 20, 30], "부산진구");
+
+function fx1({ name, age }, [n1, n2, n3], address) {   //매개변수에 받을때부터 구조분해해서 받는다
+    //function fx1(student, num, address) {   //원래는 이렇게한다.
+    console.log(name);
+    console.log(age);
+    console.log(n1);
+    console.log(n2);
+    console.log(n3);
+    console.log(address);
+}
