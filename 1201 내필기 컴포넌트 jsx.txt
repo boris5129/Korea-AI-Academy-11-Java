@@ -52,7 +52,7 @@ const student = {
     }  이거를  
 const { name , age, address } = student; 이렇게
 중괄호를써서 객체를 써서 주면 자동으로 필요한거 넣어진다.
-매개변수에도 구조분해를 쓸수 있다.
+매개변수에도 구조분해를 쓸수 있다.(매개변수에 받을때부터 구조분해해서 받는다)
 
 배열의 구조분해
     const [ size , color ] = [30, 'red', 'vip'];
