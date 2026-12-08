@@ -1,0 +1,7 @@
+input하나 나오면 상태(useState) 한개를 만든다.
+
+value의 값은 무조건 텍스트이다.
+
+rest 문법 
+ const { isAgreed, ...user } = form;
+form객체에서 구조분해시키고 isAgreed를 뺸 나머지를 user로 남기겠다.
