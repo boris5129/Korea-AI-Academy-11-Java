@@ -11,7 +11,7 @@ function App() {
         lastId: 0,
         todos: [],
     });
-    
+
     console.log(todoObj);
 
     return <Layout>
