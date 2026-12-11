@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./productForm.css";
+import "./productform.css";
 
 
 function ProductForm({ obj, setObj, productForm, setProductForm }) {
@@ -10,17 +10,17 @@ function ProductForm({ obj, setObj, productForm, setProductForm }) {
             [e.target.name]: e.target.value,
         });
 
-    return <form>
+    return <fieldset class="product-Form">
         <label>
-            <b>상품코드*</b>
+            <span class="required">상품코드*</span>
             <input type="text" value={productForm.code} name="code" onChange={handleOnChange} />
         </label>
         <label>
-            <b>상품명*</b>
+            <span class="required">상품명*</span>
             <input type="text" name="name" value={productForm.name} onChange={handleOnChange} />
         </label>
         <label>
-            <b>분류*</b>
+            <span class="required">분류*</span>
             <select name="category" value={productForm.category} onChange={handleOnChange}>
                 <option value="전자기기">전자기기</option>
                 <option value="사무용품">사무용품</option>
@@ -29,18 +29,18 @@ function ProductForm({ obj, setObj, productForm, setProductForm }) {
             </select>
         </label>
         <label>
-            <b>단가</b>
-            <input type="text" name="price" value={productForm.price} onChange={handleOnChange} />
+            <span>단가</span>
+            <input min="0" type="number" name="price" value={productForm.price} onChange={handleOnChange} />
         </label>
         <label>
-            <b>재고</b>
-            <input type="text" name="stock" value={productForm.stock} onChange={handleOnChange} />
+            <span >재고</span>
+            <input min="0" type="number" name="stock" value={productForm.stock} onChange={handleOnChange} />
         </label>
         <label>
-            <b>등록일</b>
+            <span>등록일</span>
             <input type="date" name="regDate" value={productForm.regDate} onChange={handleOnChange} />
         </label>
-    </form>
+    </fieldset>
 }
 
 export default ProductForm;

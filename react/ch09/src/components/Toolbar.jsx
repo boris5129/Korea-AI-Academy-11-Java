@@ -7,16 +7,16 @@ function Toolbar({ obj, setObj, productForm, setProductForm }) {
 
     let inputs = '\u00A0';
 
-    if (input === 1) {
+    if (input === "C") {
         inputs = "등록 중 - 내용을 입력하고 확인을 누르세요"
     }
-    if (input === 2) {
+    if (input === "M") {
         inputs = "수정 중 - 수정할 상품을 1건 선택하세요"
     }
-    if (input === 3) {
+    if (input === "D") {
         inputs = "삭제 중 - 삭제할 상품을 체크하세요"
     }
-    if (input === 0) {
+    if (input === "Z") {
         inputs;
     }
 
@@ -25,19 +25,31 @@ function Toolbar({ obj, setObj, productForm, setProductForm }) {
             lastId: prev.lastId + 1,
             objs: [...prev.objs, {
                 id: prev.lastId + 1,
-                productForm
+                ...productForm
             }],
+
         }));
-        setInput(1);
+        setInput("C")
     }
 
-    const handleModifyOnClick = () => {
+    const handleModifyOnClick = (e, objId) => {     //조건 수정 필요
+        setObj((prev) => ({
+            ...prev,
+            objs: prev.objs.map(pf => {
+                if (pf.id === objId) {
+                    return {
+                        ...pf,
+                        [e.target.name]: e.target.value,
+                    }
+                } return pf;
+            })
 
-        setInput(2);
+        }))
+        setInput("M");
     }
     const handleDeleteOnClick = () => {
 
-        setInput(3);
+        setInput("D");
     }
     const handleOnClick = () => {
         //     if (input === 1) {
@@ -50,11 +62,11 @@ function Toolbar({ obj, setObj, productForm, setProductForm }) {
         //     "삭제가 진행되"
         //     }
 
-        setInput(0);
+        setInput("Z");
     }
     const handleCancelOnClick = () => {
 
-        setInput(0);
+        setInput("Z");
     }
     const handleFindOnClick = () => {
 

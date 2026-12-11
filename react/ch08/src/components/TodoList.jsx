@@ -79,6 +79,9 @@ function TodoList({ todoObj, setTodoObj, modificationId, setModificationId }) {
                                 <button onClick={() => handleDeleteOnClick(todo.id)}><FaTrash /></button>
                             </div>
                         </label>
+
+
+
                         : <label>
                             <input type="text" value={modifyForm} onChange={handleModifyFormOnChange} />
                             <div className="confirm-buttons">

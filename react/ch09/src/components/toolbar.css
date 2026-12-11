@@ -16,6 +16,20 @@
         height: 32px;
         color: #ffffff;
         cursor: pointer;
+
+        &:hover {
+            filter: brightness(0.95);
+        }
+
+        &:active {
+            filter: brightness(0.85);
+        }
+
+        &:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            filter: none;
+        }
     }
 
     &>.crud-buttons {

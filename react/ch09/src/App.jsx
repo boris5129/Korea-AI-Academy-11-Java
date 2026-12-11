@@ -57,16 +57,18 @@ function App() {
         regDate: "",
     });
 
-
+    const [checked, setChecked] = useState(false);
 
 
 
 
     console.log(obj);
+    console.log(productForm);
+    console.log(checked);
 
 
     return <Layout>
-        <Toolbar obj={obj} setObj={setObj} productForm={productForm} setProductForm={setProductForm} />
+        <Toolbar obj={obj} setObj={setObj} productForm={productForm} setProductForm={setProductForm} checked={checked} setChecked={setChecked} />
         <ProductForm obj={obj} setObj={setObj} productForm={productForm} setProductForm={setProductForm} />
         <ProductTable obj={obj} setObj={setObj} productForm={productForm} setProductForm={setProductForm} />
     </Layout>;
