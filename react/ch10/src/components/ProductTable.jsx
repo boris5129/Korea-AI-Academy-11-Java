@@ -1,18 +1,17 @@
-function ProductTable({ products, totalCount }) {
-
-    const totalAmount = products.
-        reduce((acc, cur) => acc + (cur.price * cur.stock), 0) // reduce 더하는거
+function ProductTable({ mode, products, checkedIds, totalCount, onCheck, onCheckAll }) {
+    const totalAmount = products.reduce((acc, cur) => acc + (cur.price * cur.stock), 0);
+    const isCheckable = ["modify", "delete"].includes(mode);
 
     return <main>
         <div>
             <div>조회: {products.length}건 / 전체: {totalCount}건</div>
-            <div>재고 금액 합계: {totalAmount}원</div>
+            <div>재고 금액 합계: {totalAmount}(원)</div>
         </div>
         <table>
             <thead>
                 <tr>
                     <th>
-                        <input type="checkbox" />
+                        <input type="checkbox" disabled={!isCheckable || mode !== "delete"} onChange={onCheckAll} />
                     </th>
                     <th>상품코드</th>
                     <th>상품명</th>
@@ -24,20 +23,19 @@ function ProductTable({ products, totalCount }) {
             </thead>
             <tbody>
                 {
-                    products
-                        .map(p => (
-                            <tr key={p.id}>
-                                <td>
-                                    <input type="checkbox" />
-                                </td>
-                                <td>{p.code}</td>
-                                <td>{p.name}</td>
-                                <td>{p.category}</td>
-                                <td>{p.price}</td>
-                                <td>{p.stock}</td>
-                                <td>{p.regDate}</td>
-                            </tr>
-                        ))
+                    products.map(p => (
+                        <tr key={p.id}>
+                            <td>
+                                <input type="checkbox" disabled={!isCheckable} checked={checkedIds.includes(p.id)} onChange={() => onCheck(p.id)} />
+                            </td>
+                            <td>{p.code}</td>
+                            <td>{p.name}</td>
+                            <td>{p.category}</td>
+                            <td>{p.price}</td>
+                            <td>{p.stock}</td>
+                            <td>{p.regDate}</td>
+                        </tr>
+                    ))
                 }
 
             </tbody>

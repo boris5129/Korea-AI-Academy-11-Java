@@ -1,0 +1,77 @@
+import { use } from 'react';
+import { useEffect } from 'react';
+import { useState } from 'react';
+import { createRoot } from 'react-dom/client'
+
+createRoot(document.getElementById('root')).render(<App />)
+
+function App() {
+    console.log("App 호출");
+    const [a, setA] = useState(10);
+    const [b, setB] = useState(30);
+    const [c, setC] = useState(50);
+
+    useEffect(() => {
+        console.log("App 마운트");
+    });
+    useEffect(() => {
+        console.log("App 마운트2");
+    }, [a, b]);
+
+    useEffect(() => {
+        console.log("App 마운트3");
+    }, []);
+
+    return <>
+        <button onClick={() => setA(prev => prev + 1)}>A버튼</button>
+        <button onClick={() => setB(prev => prev + 1)}>b버튼</button>
+        <button onClick={() => setC(prev => prev + 1)}>c버튼</button>
+        <Box1></Box1>
+        <Box2></Box2>
+        <Box3></Box3>
+    </>
+}
+
+function Box1() {
+    console.log("Box1 호출");
+    const [b1, setB1] = useState(20);
+    useEffect(() => {
+        console.log("Box1 마운트");
+    });
+
+
+    return <div>
+        <button onClick={() => setB1(b1 + 1)}>b1버튼</button>
+    </div>
+}
+
+function Box2() {
+    console.log("Box2 호출");
+    return <div>
+
+
+    </div>
+}
+
+function Box3() {
+    const [n1, setN1] = useState(10);
+    const [n2, setN2] = useState(0);
+    const [isLoading, setLoading] = useState(true);
+
+    const handleOnClick = () => {
+        setN1(n1 + 1);
+        setN2(n1 * 2);
+    }
+
+    useEffect(() => {
+        if (isLoading) {
+            setLoading(false);
+            return;
+        } setN2(n1 * 2)
+    }, [n1])
+    return <>
+        <button onClick={handleOnClick}>증가</button>
+        <h1>{n1}</h1>
+        <h1>{n2}</h1>
+    </>
+}
