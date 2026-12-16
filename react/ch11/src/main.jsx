@@ -2,8 +2,11 @@ import { use } from 'react';
 import { useEffect } from 'react';
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client'
+import Pt01 from './Pt01';
+import Pt02 from './Pt02';
+import Pt03 from './Pt03';
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(<Pt03 />)
 
 function App() {
     console.log("App 호출");
@@ -29,9 +32,10 @@ function App() {
         <Box1></Box1>
         <Box2></Box2>
         <Box3></Box3>
+        <Box4></Box4>
     </>
 }
-
+(() => {})()
 function Box1() {
     console.log("Box1 호출");
     const [b1, setB1] = useState(20);
@@ -75,3 +79,39 @@ function Box3() {
         <h1>{n2}</h1>
     </>
 }
+
+function Box4() {
+    const [b4, setB4] = useState(0);
+
+    const handleOnClick = () => {
+        setB4(prev => prev + 1)
+    }
+
+    useEffect(() => {
+        console.log("Box4 마운트", b4)
+
+        return () => {
+            console.log("Box4 언마운트", b4)
+        }
+    }, [b4]);
+
+    return <>
+        <button onClick={handleOnClick}>B4버튼</button>
+    </>
+}
+
+let mount = () => { }   //초기화
+let unmount = () => { } //초기화
+
+function uF(callBack) {  //callback은 함수정의를 대입
+    mount = callBack;
+    unmount = mount();  //마운트를 가지고있다 
+}
+
+uF(() => {
+    console.log("마운트");
+    return () => {
+        console.log("언마운트");
+
+    }
+});
