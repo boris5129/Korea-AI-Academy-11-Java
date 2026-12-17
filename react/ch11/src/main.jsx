@@ -5,8 +5,10 @@ import { createRoot } from 'react-dom/client'
 import Pt01 from './Pt01';
 import Pt02 from './Pt02';
 import Pt03 from './Pt03';
+import Pt04 from './Pt04';
+import Pt05 from './Pt05';
 
-createRoot(document.getElementById('root')).render(<Pt03 />)
+createRoot(document.getElementById('root')).render(<Pt04 />)
 
 function App() {
     console.log("App 호출");
@@ -35,7 +37,7 @@ function App() {
         <Box4></Box4>
     </>
 }
-(() => {})()
+(() => { })()
 function Box1() {
     console.log("Box1 호출");
     const [b1, setB1] = useState(20);

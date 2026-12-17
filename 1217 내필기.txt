@@ -1,0 +1,28 @@
+useEffect 안의 리턴은 언마운트될떄 일어난다.
+마운트가 되어있으면 언마운트되어야 다시 마운트가능하다.
+useEffect는 함수이며 마운트될떄 일어난다.
+
+스프링부트
+ResponseEntity 응답정보가 잇는 객체(상태,헤더,바디 등)
+"/{id}")        "/api/users" 이거 뒤에오고 아이디는 변수라 바뀔수있다.
+
+dto 데이터트랜스포오브젝트(data Transefor object) data 전송을 위한 오브젝트
+
+@RequestBody CreateUserReq createUserReq 요청떄 제이슨객체로
+ 
+npm install axios 설치 필요  스프링부트에서 http 비동기 통신에 사용되는 라이브러리
+
+post 요청
+axios.post(); axios 라이브러리 써서 post 요청날리겠다 스프링부트에 dto와 맞춰야한다.
+
+1번 매개변수 url (어느 백엔드에서)2번쨰 매개변수 data() 3번쨰는 config(객체) 
+리턴은 프로미스
+서로 다른 서버포트 연결하려면  @CrossOrigin 해야한다
+
+get요청
+@RequestParam parameter를 달라는 말 (url뒤에 ?key:value 잇는거)
+params 는 객체 
+get요청은 parameter로 보낸다
+
+post는 매개변수가 url data config 3개다
+get은 매개변수가 url, config 2개인데 config안에 data대신 params를 쓴다
