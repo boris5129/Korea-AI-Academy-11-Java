@@ -271,7 +271,7 @@ function Form2() {
         <div>
             <label htmlFor="">
                 <span>이름:</span>
-                <input type="text" placeholder="홍길동" value={name} onChange={hanldeNameInputOnChange} />
+                <input type="text" disabled placeholder="홍길동" value={name} onChange={hanldeNameInputOnChange} />
             </label>
         </div>
         <div>
