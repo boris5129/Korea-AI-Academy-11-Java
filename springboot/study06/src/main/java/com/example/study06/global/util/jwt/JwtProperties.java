@@ -7,7 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.time.Duration;
 
-@ConfigurationProperties(prefix = "jet")
+@ConfigurationProperties(prefix = "jwt")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -15,6 +15,7 @@ public class JwtProperties {
     private String secret;
     private Duration accessExpiration;
     private Duration refreshExpiration;
+    private Duration emailVerifiedExpiration;
     private boolean cookieSecure;
 
 }

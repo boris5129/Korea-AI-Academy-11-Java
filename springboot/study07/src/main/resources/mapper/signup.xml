@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.study07.domain.Mapper.SignupMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="userId">
+        INSERT INTO users (email, nickname)
+        VALUES (#{email}, #{nickname})
+    </insert>
+
+    <select id="findUserByNickname" resultType="com.example.study07.domain.entity.User">
+             select
+            u.user_id,
+            u.email,
+            u.email_verified,
+            u.nickname,
+            u.status,
+            u.created_at,
+            u.updated_at,
+
+            uc.user_id,
+            uc.password_hash,
+            uc.password_changed_at,
+
+            ur.user_id,
+            ur.role_id,
+            ur.granted_at,
+
+            r.role_id,
+            r.name
+        from
+            users u
+            left outer join user_credentials uc on uc.user_id = u.user_id
+            left outer join user_roles ur on ur.user_id = u.user_id
+            left outer join roles r on r.role_id = ur.role_id
+        where
+            nickname = #{nickname}
+
+</select>
+</mapper>

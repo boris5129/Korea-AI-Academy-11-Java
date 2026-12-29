@@ -2,6 +2,7 @@ package com.example.study06.domain.mail.service;
 
 import com.example.study06.global.exception.BusinessException;
 import com.example.study06.global.exception.ErrorCode;
+import com.example.study06.global.util.jwt.JwtProvider;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Service;
 public class MailService {
 
     private final JavaMailSender mailSender;
+    private final JwtProvider jwtProvider;
 
     @Value("${spring.mail.username}")
     private String from;
@@ -43,7 +45,37 @@ public class MailService {
         } catch (MessagingException e) {
             throw  new BusinessException(ErrorCode.FIELD_MAIL_SEND);
         }
+    }
+
+    public void sendSignupEmailVerified(String to, int userId){
+        try{
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, false, "UTF-8");
+            helper.setFrom(from);
+            helper.setTo(to);
+            helper.setSubject("SpringStudy사이트 회원가입 인증");
+
+            StringBuilder html = new StringBuilder();
+            html.append("<html>");
+            html.append("<head>");
+            html.append("</head>");
+            html.append("<body>");
+
+            html.append("<div>");
+            html.append("<h1>SpringStudy사이트 회원가입 인증</h1>");
+            html.append("<a href=\"http://localhost:8080/api/auth/email?token=");//주소에?키벨류
+            html.append(jwtProvider.createEmailVerifiedToken(userId));  //이메일주소로 토큰을 전달하겠다
+            html.append("\"> 인증하기 </a>");
+            html.append("</div>");
 
 
+            html.append("</body>");
+            html.append("</html>");
+            helper.setText(html.toString(), true);
+
+            mailSender.send(message);
+        } catch (MessagingException e) {
+            throw  new BusinessException(ErrorCode.FIELD_MAIL_SEND);
+        }
     }
 }

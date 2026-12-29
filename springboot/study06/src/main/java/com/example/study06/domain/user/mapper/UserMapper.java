@@ -13,5 +13,5 @@ public interface UserMapper {
 //    List<User> findUsers(@Param("offset") int offset, @Param("size") int size);
 //    User findUserById(@Param("userId") int userId);
     User findUserByNickname(@Param("nickname") String username);
-
+    int updateEmailVerified(@Param("userId") int userId);
 }

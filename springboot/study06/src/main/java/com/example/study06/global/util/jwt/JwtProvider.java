@@ -1,5 +1,6 @@
 package com.example.study06.global.util.jwt;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -33,6 +34,11 @@ public class JwtProvider {
         return createToken(userId, "refresh", null, jwtProperties.getRefreshExpiration());
     }
 
+    public String createEmailVerifiedToken(int userId){
+        return createToken(userId, "email_verified", null, jwtProperties.getEmailVerifiedExpiration());
+    }
+
+
     public String createToken(int userId, String type, String role, Duration ttl){
         Instant now = Instant.now();        //Duration과 같이 쓸수 있는 현재시간
         return Jwts.builder()
@@ -44,5 +50,15 @@ public class JwtProvider {
                 .expiration(Date.from(now.plus(ttl)))
                 .signWith(key)
                 .compact();
+    }
+
+    /** 서명, 만료 시간, 토큰 종류를 검증한다. 하나라도 틀리면 JwtException 발생 */
+    public Claims parse(String token, String expectedType) {
+        return Jwts.parser()
+                .verifyWith(key)
+                .require("type", expectedType)
+                .build()//아래랑 별개다 여기는 키가져와서 타입 맞느지 랑 확인하는거
+                .parseSignedClaims(token)//여기서 토큰을 클레임으로 만든다.
+                .getPayload();  //정보를 꺼내온다
     }
 }

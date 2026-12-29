@@ -1,5 +1,6 @@
 package com.example.study06.domain.user.service;
 
+import com.example.study06.domain.mail.service.MailService;
 import com.example.study06.domain.user.dto.SignupRequest;
 import com.example.study06.domain.user.dto.TokenPair;
 import com.example.study06.domain.user.entity.RefreshToken;
@@ -14,6 +15,8 @@ import com.example.study06.global.exception.BusinessException;
 import com.example.study06.global.exception.ErrorCode;
 import com.example.study06.global.util.jwt.JwtProperties;
 import com.example.study06.global.util.jwt.JwtProvider;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -35,6 +38,19 @@ public class AuthenticationService {
     private final UserRolesMapper userRolesMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtProvider jwtProvider;//얘가 컨포넌트라 빈(객체주입) 가능함
+    private final MailService mailService;
+
+    public void emailVerified(String token){
+        try {
+            Claims claims = jwtProvider.parse(token, "email_verified");
+            int userId = Integer.parseInt(claims.getSubject());
+            userMapper.updateEmailVerified(userId);
+
+        } catch (JwtException e){
+            throw new BusinessException(ErrorCode.JWT_ERROR);
+        }
+
+    }
 
     @Transactional(rollbackFor = Exception.class)   //작업단위에서 하나라도 에러뜨면 롤백해라
     public void signup(SignupRequest signupRequest){
@@ -52,17 +68,23 @@ public class AuthenticationService {
                 .roleId(2)      //admin이 2번 관리자가 1번 DB에 만든 아이디
                 .build();
         userRolesMapper.insert(userRoles);
+
+        mailService.sendSignupEmailVerified(newUser.getEmail(), newUser.getUserId());
+
     }
     @Transactional(rollbackFor = Exception.class)
     public TokenPair login(String nickname, String password){
         User foundUser = userMapper.findUserByNickname(nickname);
         if(foundUser == null){
-            throw new BusinessException(ErrorCode.UNAUTHENTICATION);
+            throw new BusinessException(ErrorCode.UNAUTHENTICATED);
         }
         //로그인 시도한 비밀번호 = 1234, DB 비밀번호 = 암회화된 sdfjlkasdkljaskl 이거랑 같은지 암호화를 푸는게 아님
         if(!passwordEncoder.matches(password, foundUser.getUserCredentials().getPasswordHash())){
             //matches true, false 같니? 하는거
-            throw new BusinessException(ErrorCode.UNAUTHENTICATION);
+            throw new BusinessException(ErrorCode.UNAUTHENTICATED);
+        }
+        if(!foundUser.isEmailVerified()){
+            throw new BusinessException(ErrorCode.UNAUTHENTICATED_EMAIL);
         }
         return issueTokens(foundUser);
     }

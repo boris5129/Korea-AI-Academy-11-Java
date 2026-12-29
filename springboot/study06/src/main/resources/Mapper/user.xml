@@ -7,7 +7,7 @@
     <resultMap id="UserResultMap" type="User">
         <id property="userId"                   column="user_id" />
         <result property="email"                column="email"/>
-        <result property="emailVerified"        column="emailVerified"/>
+        <result property="emailVerified"        column="email_verified"/>
         <result property="nickname"             column="nickname"/>
         <result property="status"               column="status"/>
         <result property="createAt"             column="createAt"/>
@@ -35,6 +35,13 @@
         INSERT INTO users (email, nickname)
         VALUES (#{email}, #{nickname})
     </insert>
+    <update id="updateEmailVerified">
+        update users
+        set
+            email_verified = true
+        where
+            user_id = #{userId}
+    </update>
     <select id="findUserByNickname" resultMap="UserResultMap">
         select
             u.user_id,
