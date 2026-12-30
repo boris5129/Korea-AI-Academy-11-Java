@@ -1,0 +1,1 @@
+@Configuration      //컴포넌트 => 빈들을 정리해주는애가 configuration

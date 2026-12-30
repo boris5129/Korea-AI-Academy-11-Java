@@ -1,5 +1,6 @@
 package com.example.study07.global.config;
 
+import com.example.study07.global.util.jwt.JwtProperties;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -22,6 +23,7 @@ import java.util.List;
 @Configuration      //컴포넌트 => 빈들을 정리해주는애가 configuration
 // bean을 달면 무조건 1회 호출 그럼 리턴(객체를) 이객체가 빈(부품) 이게 IOC에 등록 (빈이면 자동객체주입)
 @EnableWebSecurity
+@EnableConfigurationProperties(JwtProperties.class)
 public class SecurityConfig {
     @Value("${app.cors.allowed-origins}")
     private List<String> allowedOrigins;

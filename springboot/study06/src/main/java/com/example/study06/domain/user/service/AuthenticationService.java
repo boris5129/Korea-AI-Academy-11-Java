@@ -13,7 +13,6 @@ import com.example.study06.domain.user.mapper.UserMapper;
 import com.example.study06.domain.user.mapper.UserRolesMapper;
 import com.example.study06.global.exception.BusinessException;
 import com.example.study06.global.exception.ErrorCode;
-import com.example.study06.global.util.jwt.JwtProperties;
 import com.example.study06.global.util.jwt.JwtProvider;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;

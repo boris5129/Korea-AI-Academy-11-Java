@@ -4,3 +4,10 @@
 
 parseSignedClaims(token)//여기서 토큰을 클레임으로 만든다.
                 .getPayload();  //정보를 꺼내온다 
+
+회원가입컨트롤러
+이메일 패스워드 닉네임
+
+DB 안해도돼
+mapper x   중복검사 안해도되는지?
+
